@@ -15,6 +15,7 @@ export type WishPayload = CreateWishType;
 
 export type WishSectionProps = {
     guestName?: string;
+    coupleSignature?: string;
 };
 
 export type WishCardListProps = {

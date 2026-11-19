@@ -2,16 +2,13 @@
 
 import { useEffect, useState } from "react";
 import Card from "../ui/Card";
-import type { TimeLeft } from "@/types/invitation.type";
+import type { CountdownProps, TimeLeft } from "@/types/invitation.type";
 
-// 27 November 2026, 10.00 WIB (UTC+7)
-const WEDDING_DATE = new Date("2026-11-27T10:00:00+07:00").getTime();
 const EMPTY_TIME: TimeLeft = { days: 0, hours: 0, minutes: 0, seconds: 0 };
 
-function calculateTimeLeft(): TimeLeft {
-    const difference = WEDDING_DATE - Date.now();
-
-    if (difference <= 0) return EMPTY_TIME;
+function calculateTimeLeft(targetIso: string): TimeLeft {
+    const difference = new Date(targetIso).getTime() - Date.now();
+    if (difference <= 0 || isNaN(difference)) return EMPTY_TIME;
 
     return {
         days: Math.floor(difference / (1000 * 60 * 60 * 24)),
@@ -21,17 +18,17 @@ function calculateTimeLeft(): TimeLeft {
     };
 }
 
-export default function Countdown() {
+export default function Countdown({ targetDateIso = "2026-11-27T10:00:00+07:00" }: CountdownProps) {
     const [timeLeft, setTimeLeft] = useState<TimeLeft | null>(null);
 
     useEffect(() => {
-        setTimeLeft(calculateTimeLeft());
+        setTimeLeft(calculateTimeLeft(targetDateIso));
         const timer = window.setInterval(() => {
-            setTimeLeft(calculateTimeLeft());
+            setTimeLeft(calculateTimeLeft(targetDateIso));
         }, 1000);
 
         return () => window.clearInterval(timer);
-    }, []);
+    }, [targetDateIso]);
 
     const items = [
         { label: "Hari", value: timeLeft?.days ?? 0 },

@@ -1,142 +1,103 @@
-# Undangan Nikah — Nugroho & Agata
+# Undangan Nikah Digital (Multi-Slug)
 
-Frontend undangan pernikahan digital berbasis Next.js. Aplikasi memiliki halaman undangan personal berdasarkan `slug`, nama tamu dari URL, generator tautan, pengiriman melalui WhatsApp, RSVP, dan ucapan tamu.
+Frontend undangan pernikahan & acara digital berbasis Next.js. Aplikasi ini menggunakan **1 desain utama yang sama**, namun seluruh tulisan dan isiannya (judul acara, nama, kutipan/ayat, hari, tanggal, jam, lokasi, dan Google Maps) dapat disesuaikan atau ditambah untuk banyak pasangan/acara melalui **1 file data terpusat**: [`data/invitations.ts`](data/invitations.ts).
 
-## Apakah backend wajib?
+---
 
-Tidak semua fitur membutuhkan backend.
-
-### Bisa digunakan tanpa backend
-
-- Membuka dan melihat undangan.
-- Menampilkan nama tamu pada sampul.
-- Memutar musik dan menggunakan countdown.
-- Membuka lokasi, rekening, galeri, dan informasi acara.
-- Membuat tautan personal untuk setiap tamu.
-- Membuat pesan dan mengirim undangan melalui WhatsApp.
-
-### Membutuhkan backend
-
-- Menyimpan konfirmasi kehadiran atau RSVP.
-- Mengambil dan menyimpan ucapan dari tamu.
-- Menyimpan data undangan secara dinamis jika nantinya ada banyak pasangan atau tema.
-- Dashboard admin, daftar tamu, statistik, autentikasi, dan pembayaran jika aplikasi dikembangkan menjadi produk.
-
-Jadi, aplikasi dapat dipublikasikan tanpa backend jika hanya digunakan sebagai undangan statis dan alat kirim WhatsApp. Namun, form RSVP dan ucapan tidak dapat menyimpan data apabila backend tidak dijalankan.
-
-## Menjalankan aplikasi
-
-Pastikan Node.js dan npm sudah tersedia, kemudian jalankan:
+## 1. Cara Menjalankan Aplikasi
 
 ```bash
 npm install
 npm run dev
 ```
 
-Buka aplikasi melalui:
+Buka di browser:
+- Halaman utama (default `nugroho-agata`): `http://localhost:3000`
+- Halaman berdasarkan `slug` pasangan: `http://localhost:3000/nugroho-agata?to=Nama+Tamu`
+- Alat Kirim Undangan WhatsApp: `http://localhost:3000/hay-apin-mochi`
+- Dashboard Rekap Ucapan & RSVP: `http://localhost:3000/hay-apin-mochi/dashboard`
 
-```text
-http://localhost:3000
+---
+
+## 2. Cara Mengedit Tulisan atau Menambahkan Acara/Pasangan Baru
+
+Anda **tidak perlu membuat folder project baru** atau mengedit file komponen di `components/sections/`. Cukup buka **1 file saja**:
+
+> **[`data/invitations.ts`](data/invitations.ts)**
+
+### A. Mengubah Tulisan Acara yang Sudah Ada
+Di dalam `data/invitations.ts`, ubah nilai teks pada bagian yang diinginkan:
+- **`coverTitle`**: Judul paling atas di sampul (contoh: `"Undangan Pernikahan"`, `"Syukuran Ngunduh Mantu"`, `"Undangan Resepsi"`).
+- **`primaryName` & `secondaryName`**: Nama panggilan di dalam karangan bunga pada halaman sampul.
+- **`inviteGreeting`**: Kalimat sapaan di atas kartu nama tamu (contoh: `"Turut Mengundang Bapak/Ibu/Saudara/i"`).
+- **`openButtonLabel`**: Tulisan tombol buka (contoh: `"Buka Undangan"`).
+- **`shortDate` & `fullDateLabel`**: Tanggal singkat (`"27.11.2026"`) dan hari/tanggal lengkap (`"Jumat, 27 November 2026"`).
+- **`targetDateIso`**: Tanggal & jam patokan hitung mundur dalam format ISO WIB (`"2026-11-27T10:00:00+07:00"`).
+- **`calendarUrl`**: Link tombol *Simpan ke Google Calendar*.
+- **`quote`**:
+  - `mainQuote`: Kalimat kutipan utama.
+  - `subQuote`: Kalimat pengantar di bawah kutipan.
+  - `verseText` & `verseSource`: Kutipan ayat/doa beserta sumbernya.
+- **`couple`**:
+  - `subtitle` & `title`: Judul seksi profil mempelai/penyelenggara.
+  - `firstPerson` & `secondPerson`: `roleLabel` (misal `"Mempelai Wanita"`), `nickName`, `fullName`, `parentsText` (nama orang tua), dan `address` (kota/alamat).
+- **`eventSection`**:
+  - `subtitle`, `title`, `description`: Judul dan pengantar bagian Rangkaian Acara.
+  - `events`: Daftar kartu acara (bisa diisi **1 acara** saja atau **2 acara** seperti Pemberkatan/Akad & Resepsi). Setiap item berisi `badge`, `dateLabel`, `timeLines`, `venueName`, `venueCity`, dan `mapsUrl`. Daftar lokasi ini juga otomatis ditampilkan pada bagian **Petunjuk Lokasi**.
+- **`mapSection`**:
+  - `qrImage`: Path gambar QR lokasi di folder `public/images/` (default `"/images/scan-alamat.png"`).
+  - `embedMapUrl`: URL `src` dari *Embed a map* Google Maps.
+- **`closing`**:
+  - `subtitle`, `title`, `message`, `signatureLabel`, dan `coupleSignature` (nama tanda tangan di bagian paling bawah serta placeholder form ucapan).
+
+---
+
+### B. Menambahkan Pasangan / Acara Baru (Slug Baru)
+Untuk menambahkan pasangan/acara baru tanpa menghapus data `nugroho-agata`:
+
+1. Buka [`data/invitations.ts`](data/invitations.ts).
+2. Duplikat (copy-paste) objek data `nugrohoAgataContent` menjadi variabel baru (misalnya `budiSitiContent`), lalu ubah isiannya.
+3. Daftarkan slug barunya di dalam `invitationsBySlug`:
+
+```ts
+export const invitationsBySlug: Record<string, InvitationContent> = {
+    "nugroho-agata": nugrohoAgataContent,
+    "nugroho-agatha": { ...nugrohoAgataContent, slug: "nugroho-agatha" },
+    "budi-siti": budiSitiContent, // <-- Tambahkan slug baru di sini
+};
 ```
 
-Perintah lain yang tersedia:
+4. Sekarang undangan baru tersebut langsung bisa diakses di:
+   - `https://domain-anda.com/budi-siti?to=Bapak+Ahmad`
 
-```bash
-npm run lint
-npm run build
-npm run start
-```
+---
 
-## Mengirim undangan melalui WhatsApp
+## 3. Cara Mengirim Undangan Lewat WhatsApp
 
-1. Jalankan frontend.
-2. Buka `http://localhost:3000/hay-apin-mochi`.
-3. Isi slug undangan, misalnya `nugroho-agata`.
-4. Isi nama tamu, misalnya `Bapak Budi & Keluarga`.
-5. Isi nomor WhatsApp tamu, misalnya `081234567890`.
-6. Tekan **Preview** untuk memeriksa nama tamu pada undangan.
-7. Tekan **Kirim lewat WhatsApp** untuk membuka percakapan beserta pesan yang sudah dibuat otomatis.
+1. Buka `/hay-apin-mochi`.
+2. Isi **Slug undangan** sesuai yang didaftarkan di `data/invitations.ts` (contoh: `nugroho-agata` atau `budi-siti`).
+3. Isi **Nama tamu** (contoh: `Bapak Budi & Keluarga`).
+4. Isi **Nomor WhatsApp** (contoh: `081234567890`, otomatis diubah ke format `62`).
+5. Klik **Preview** untuk mengecek tampilan undangan, atau klik **Kirim lewat WhatsApp**.
 
-Nomor yang diawali `08` otomatis diubah ke format Indonesia `62`.
+---
 
-## Format tautan tamu
+## 4. Konfigurasi Backend & Catatan Database (RSVP & Ucapan)
 
-Nama tamu disimpan pada parameter `to` di URL:
-
-```text
-http://localhost:3000/nugroho-agata?to=Bapak%20Budi%20dan%20Keluarga
-```
-
-Strukturnya adalah:
-
-```text
-https://domain-anda.com/{slug}?to={nama-tamu}
-```
-
-Gunakan halaman `/hay-apin-mochi` agar nama dan karakter khusus diubah ke format URL secara otomatis. Tidak perlu menulis `%20` secara manual.
-
-## Menjalankan dengan backend
-
-Secara default frontend menghubungi backend di:
-
-```text
-http://localhost:4000
-```
-
-Alamat tersebut digunakan oleh fitur RSVP dan ucapan. Untuk memakai alamat API lain, buat atau isi `.env.local`:
+Alamat backend diatur pada file `.env.local`:
 
 ```env
-NEXT_PUBLIC_API_URL=http://localhost:4000
+NEXT_PUBLIC_API_URL=https://undangan-nikah-be-production.up.railway.app
 ```
 
-Setelah mengubah environment variable, mulai ulang development server.
-
-Struktur pengembangan lokal:
-
-```text
-undangan-nikah/
-├── undangan-nikah-fe/  # Next.js frontend
-└── undangan-nikah-be/  # Backend RSVP dan ucapan
-```
-
-## Mengganti data dan foto
-
-Foto ilustrasi prewedding demo saat ini berada di:
-
-```text
-public/images/naruto-hinata-prewed.png
-```
-
-Foto tersebut dapat diganti menggunakan nama file yang sama. Jika menggunakan nama berbeda, sesuaikan path gambar pada komponen di `components/sections`.
-
-Data pasangan, tanggal, lokasi, rekening, dan cerita sementara masih ditulis langsung pada komponen terkait. Sebelum deployment, periksa bagian berikut:
-
-- `components/sections/HeroSection.tsx`
-- `components/sections/CoupleSection.tsx`
-- `components/sections/CountdownSection.tsx`
-- `components/sections/EventSection.tsx`
-- `components/sections/JourneySection.tsx`
-- `components/sections/MapSection.tsx`
-- `components/sections/GiftSection.tsx`
-- `components/sections/GallerySection.tsx`
-
-## Catatan deployment
-
-- Deploy frontend ke layanan yang mendukung Next.js, misalnya Vercel.
-- Setelah deployment, generator otomatis menggunakan domain tempat frontend dibuka.
-- Jika menggunakan backend, deploy backend secara terpisah dan atur `NEXT_PUBLIC_API_URL` ke alamat backend production.
-- Pastikan backend mengizinkan request dari domain frontend melalui konfigurasi CORS.
-- Jangan menyimpan secret key di environment variable yang diawali `NEXT_PUBLIC_` karena nilainya dapat dibaca oleh browser.
-
-## Rencana pengembangan produk
-
-Jika proyek ini ingin dijadikan sumber penghasilan, pengembangan selanjutnya dapat mencakup:
-
-- Dashboard admin dan pengelolaan daftar tamu.
-- Impor tamu dari Excel atau CSV.
-- Pengiriman WhatsApp secara bertahap.
-- Banyak tema undangan.
-- Editor data pasangan tanpa mengubah kode.
-- Domain atau subdomain khusus pelanggan.
-- Paket berbayar dan pembayaran online.
-- Statistik kunjungan, RSVP, dan ucapan.
+### Apakah Data RSVP & Ucapan di Backend Akan Tercampur Jika Ada Acara Baru?
+- **Kondisi Backend Saat Ini**: Endpoint `/rsvp` dan `/wishes` pada backend saat ini menyimpan semua data ke satu tabel yang sama tanpa pemisah `slug`. Artinya, jika Anda menjalankan **2 acara berbeda di waktu yang bersamaan** menggunakan 1 URL backend yang sama, daftar ucapan dan RSVP keduanya **akan tercampur**.
+- **Solusi**:
+  1. **Jika acara dipakai bergantian (satu per satu)**:
+     - **Download Data Dulu**: Buka halaman Dashboard (`/hay-apin-mochi/dashboard`), lalu klik tombol **Download CSV (Ucapan)** dan pindah ke tab **Daftar RSVP** lalu klik **Download CSV (RSVP)**. File `.csv` yang terunduh bisa langsung dibuka di Microsoft Excel atau Google Sheets sebagai arsip untuk klien.
+     - **Menghapus Data Lama di Railway**:
+       1. Masuk ke dashboard [Railway](https://railway.app) dan buka project backend Anda.
+       2. Klik service **Database (PostgreSQL)**.
+       3. Buka tab **Data** (atau **Query**).
+       4. Pilih tabel `RSVP` dan `Wish`, lalu hapus baris datanya (atau jalankan query `TRUNCATE TABLE "RSVP", "Wish";` untuk mengosongkan seluruh tabel sekaligus).
+  2. **Jika ingin banyak acara aktif bersamaan**: Tambahkan kolom `slug` pada tabel `rsvp` dan `wishes` di repo backend (`undangan-nikah-be`), lalu filter query berdasarkan parameter `?slug=...`.

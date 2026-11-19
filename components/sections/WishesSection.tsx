@@ -5,7 +5,10 @@ import { createWish, getWishes } from "../../services/wishes.service";
 import type { WishSectionProps, WishType } from "@/types/wishes.type";
 import WishCardList from "./WishCardList";
 
-export default function WishSection({ guestName = "" }: WishSectionProps) {
+export default function WishSection({
+    guestName = "",
+    coupleSignature = "Nugroho & Agata",
+}: WishSectionProps) {
     const initialName = guestName === "Tamu Undangan" ? "" : guestName;
     const [name, setName] = useState(initialName);
     const [message, setMessage] = useState("");
@@ -77,7 +80,7 @@ export default function WishSection({ guestName = "" }: WishSectionProps) {
                     <div className="space-y-2 text-left">
                         <label className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#A67C52]">Pesan / Doa</label>
                         <textarea
-                            placeholder="Tuliskan ucapan dan doa restu untuk Agata & Nugroho..."
+                            placeholder={`Tuliskan ucapan dan doa restu untuk ${coupleSignature}...`}
                             value={message}
                             onChange={(e) => setMessage(e.target.value)}
                             rows={4}

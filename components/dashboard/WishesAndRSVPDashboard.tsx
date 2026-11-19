@@ -1,21 +1,16 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
-import { Search, RefreshCw, MessageSquare, CalendarCheck, AlertCircle } from "lucide-react";
+import { Search, RefreshCw, MessageSquare, CalendarCheck, AlertCircle, Download } from "lucide-react";
 import { getWishes } from "@/services/wishes.service";
 import { getRSVPs } from "@/services/rsvp.service";
+import { downloadRsvpsCsv, downloadWishesCsv, formatDashboardDate } from "@/lib/formatters";
 import type { WishType } from "@/types/wishes.type";
 import type { RSVPType } from "@/types/rsvp.type";
 import type { DashboardTab, RSVPFilterStatus } from "@/types/dashboard.type";
 import DashboardStats from "./DashboardStats";
 import WishesList from "./WishesList";
 import RSVPTable from "./RSVPTable";
-
-function formatDashboardDate(dateStr?: string) {
-    if (!dateStr) return "-";
-    const d = new Date(dateStr);
-    return isNaN(d.getTime()) ? dateStr : new Intl.DateTimeFormat("id-ID", { dateStyle: "medium", timeStyle: "short" }).format(d);
-}
 
 export default function WishesAndRSVPDashboard() {
     const [activeTab, setActiveTab] = useState<DashboardTab>("wishes");
@@ -85,9 +80,14 @@ export default function WishesAndRSVPDashboard() {
                         <CalendarCheck size={17} /> <span>Daftar RSVP ({rsvps.length})</span>
                     </button>
                 </div>
-                <button type="button" onClick={fetchData} disabled={loading} className="inline-flex items-center gap-2 rounded-2xl border border-[#E6DCCE] bg-white px-4 py-2.5 text-xs font-semibold text-[#6B5E78] transition hover:border-[#5B4B8A] hover:text-[#5B4B8A] disabled:opacity-50">
-                    <RefreshCw size={14} className={loading ? "animate-spin" : ""} /> <span>{loading ? "Memuat..." : "Refresh"}</span>
-                </button>
+                <div className="flex items-center gap-2">
+                    <button type="button" onClick={() => activeTab === "wishes" ? downloadWishesCsv(wishes) : downloadRsvpsCsv(rsvps)} disabled={activeTab === "wishes" ? wishes.length === 0 : rsvps.length === 0} className="inline-flex items-center gap-2 rounded-2xl border border-[#E6DCCE] bg-white px-4 py-2.5 text-xs font-semibold text-[#5B4B8A] transition hover:border-[#5B4B8A] hover:bg-[#FAF4EB] disabled:opacity-45">
+                        <Download size={14} /> <span>Download CSV ({activeTab === "wishes" ? "Ucapan" : "RSVP"})</span>
+                    </button>
+                    <button type="button" onClick={fetchData} disabled={loading} className="inline-flex items-center gap-2 rounded-2xl border border-[#E6DCCE] bg-white px-4 py-2.5 text-xs font-semibold text-[#6B5E78] transition hover:border-[#5B4B8A] hover:text-[#5B4B8A] disabled:opacity-50">
+                        <RefreshCw size={14} className={loading ? "animate-spin" : ""} /> <span>{loading ? "Memuat..." : "Refresh"}</span>
+                    </button>
+                </div>
             </div>
 
             <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">

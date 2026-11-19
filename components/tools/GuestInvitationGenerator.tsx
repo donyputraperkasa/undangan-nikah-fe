@@ -2,8 +2,11 @@
 
 import { Smartphone } from "lucide-react";
 import { useMemo, useState, useSyncExternalStore } from "react";
+import { invitationsBySlug } from "@/data/invitations";
 import type { CopiedType } from "@/types/invitation.type";
 import InvitationSharePreview from "./InvitationSharePreview";
+
+const registeredSlugs = Object.keys(invitationsBySlug);
 
 function normalizeWhatsAppNumber(value: string) {
     const digits = value.replace(/\D/g, "");
@@ -13,20 +16,11 @@ function normalizeWhatsAppNumber(value: string) {
 }
 
 function cleanSlug(value: string) {
-    return value
-        .toLowerCase()
-        .trim()
-        .replace(/[^a-z0-9-\s]/g, "")
-        .replace(/\s+/g, "-")
-        .replace(/-+/g, "-");
+    return value.toLowerCase().trim().replace(/[^a-z0-9-\s]/g, "").replace(/\s+/g, "-").replace(/-+/g, "-");
 }
 
 export default function GuestInvitationGenerator() {
-    const origin = useSyncExternalStore(
-        () => () => undefined,
-        () => window.location.origin,
-        () => "",
-    );
+    const origin = useSyncExternalStore(() => () => undefined, () => window.location.origin, () => "");
     const [slug, setSlug] = useState("nugroho-agata");
     const [guestName, setGuestName] = useState("");
     const [phone, setPhone] = useState("");
@@ -43,9 +37,7 @@ export default function GuestInvitationGenerator() {
     }, [guestName, invitationUrl]);
 
     const whatsappNumber = normalizeWhatsAppNumber(phone);
-    const whatsappUrl = whatsappNumber && message
-        ? `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}`
-        : "";
+    const whatsappUrl = whatsappNumber && message ? `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}` : "";
 
     async function copy(value: string, type: "link" | "message") {
         if (!value) return;
@@ -76,7 +68,19 @@ export default function GuestInvitationGenerator() {
                             placeholder="nugroho-agata"
                             className="h-14 w-full rounded-2xl border border-[#E6DCCE] bg-[#FAF4EB] px-5 text-[#2E335B] outline-none transition focus:border-[#5B4B8A] focus:ring-4 focus:ring-[#5B4B8A]/10"
                         />
-                        <span className="mt-2 block text-xs leading-relaxed text-[#726558]">Sama dengan alamat undangan setelah nama domain.</span>
+                        <div className="mt-2 flex flex-wrap items-center gap-1.5">
+                            <span className="text-xs text-[#726558] mr-1">Terdaftar:</span>
+                            {registeredSlugs.map((item) => (
+                                <button
+                                    key={item}
+                                    type="button"
+                                    onClick={() => setSlug(item)}
+                                    className={`rounded-lg px-2.5 py-1 text-xs font-semibold transition ${slug === item ? "bg-[#5B4B8A] text-white" : "bg-[#FAF4EB] text-[#5B4B8A] border border-[#E6DCCE] hover:bg-[#EFE8DD]"}`}
+                                >
+                                    /{item}
+                                </button>
+                            ))}
+                        </div>
                     </label>
 
                     <label className="block">
@@ -103,13 +107,7 @@ export default function GuestInvitationGenerator() {
                 </div>
             </section>
 
-            <InvitationSharePreview
-                invitationUrl={invitationUrl}
-                message={message}
-                whatsappUrl={whatsappUrl}
-                copied={copied}
-                onCopy={copy}
-            />
+            <InvitationSharePreview invitationUrl={invitationUrl} message={message} whatsappUrl={whatsappUrl} copied={copied} onCopy={copy} />
         </div>
     );
 }

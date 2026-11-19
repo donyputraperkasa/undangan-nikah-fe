@@ -5,11 +5,11 @@ import CoupleSection from "@/components/sections/CoupleSection";
 import CountdownSection from "@/components/sections/CountdownSection";
 import EventSection from "@/components/sections/EventSection";
 import MapSection from "@/components/sections/MapSection";
-// import GiftSection from "@/components/sections/GiftSection";
 import RSVPSection from "@/components/sections/RSVPSection";
 import WishSection from "@/components/sections/WishesSection";
 import ClosingSection from "@/components/sections/ClosingSection";
 import CreateByMe from "@/components/sections/CreateByMe";
+import { getInvitationBySlug } from "@/data/invitations";
 import type { InvitationPageProps } from "@/types/invitation.type";
 
 export default async function InvitationPage({
@@ -21,42 +21,20 @@ export default async function InvitationPage({
 
     const requestedGuest = Array.isArray(query.to) ? query.to[0] : query.to;
     const guestName = requestedGuest?.trim().slice(0, 80) || "Tamu Undangan";
+    const content = getInvitationBySlug(slug);
 
     return (
         <main data-invitation-slug={slug} className="flex flex-col items-center justify-center overflow-x-hidden bg-[#FAF7F2] text-[#2D2638] w-full">
             <MusicButton />
-
-            {/* Cover of the Tri-fold: Gunungan Silhouettes, Floral Wreath, Names, Recipient Card */}
-            <HeroSection guestName={guestName} />
-
-            {/* Inside Left Panel: Love Quote & Biblical Verse */}
-            <QuoteSection />
-
-            {/* Inside Center Panel: Agata & Nugroho with Parentage & Hometowns */}
-            <CoupleSection />
-
-            {/* Inside Center Panel: Date 27.11.2026 & Countdown */}
-            <CountdownSection />
-
-            {/* Inside Center Panel: AKAD & RESEPSI Event Details */}
-            <EventSection />
-
-            {/* Inside Right Panel: Location Details, SCAN LOKASI QR Code & Google Maps */}
-            <MapSection />
-
-            {/* Wedding Gift */}
-            {/* <GiftSection /> */}
-
-            {/* RSVP */}
+            <HeroSection guestName={guestName} content={content} />
+            <QuoteSection content={content} />
+            <CoupleSection content={content} />
+            <CountdownSection content={content} />
+            <EventSection content={content} />
+            <MapSection content={content} />
             <RSVPSection guestName={guestName} />
-
-            {/* Wishes & Prayers */}
-            <WishSection guestName={guestName} />
-
-            {/* Closing Blessing & Signature */}
-            <ClosingSection />
-
-            {/* Creator Credit */}
+            <WishSection guestName={guestName} coupleSignature={content.closing.coupleSignature} />
+            <ClosingSection content={content} />
             <CreateByMe />
         </main>
     );
