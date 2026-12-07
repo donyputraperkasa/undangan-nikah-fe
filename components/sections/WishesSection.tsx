@@ -10,6 +10,7 @@ export default function WishSection({
     guestName = "",
     coupleSignature = "Nugroho & Agata",
     wishesSince,
+    wishesUntil,
 }: WishSectionProps) {
     const initialName = guestName === "Tamu Undangan" ? "" : guestName;
     const [name, setName] = useState(initialName);
@@ -20,11 +21,11 @@ export default function WishSection({
     const fetchWishes = useCallback(async () => {
         try {
             const data = await getWishes();
-            setWishes(extractFilteredWishes(data, wishesSince));
+            setWishes(extractFilteredWishes(data, wishesSince, wishesUntil));
         } catch (error) {
             console.error("Failed to fetch wishes", error);
         }
-    }, [wishesSince]);
+    }, [wishesSince, wishesUntil]);
 
     async function handleSubmit() {
         if (!name || !message) return;
@@ -45,11 +46,11 @@ export default function WishSection({
         let active = true;
         void getWishes()
             .then((data) => {
-                if (active) setWishes(extractFilteredWishes(data, wishesSince));
+                if (active) setWishes(extractFilteredWishes(data, wishesSince, wishesUntil));
             })
             .catch((error) => console.error("Failed to fetch wishes", error));
         return () => { active = false; };
-    }, [wishesSince]);
+    }, [wishesSince, wishesUntil]);
 
     return (
         <section id="wishes-section" className="w-full max-w-4xl px-6 py-20 md:py-28 flex flex-col items-center text-center bg-[#FAF7F2] border-t border-[#EFE8DD]">

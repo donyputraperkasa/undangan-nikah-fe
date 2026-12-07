@@ -10,6 +10,7 @@ import RSVPSection from "@/components/sections/RSVPSection";
 import WishSection from "@/components/sections/WishesSection";
 import ClosingSection from "@/components/sections/ClosingSection";
 import CreateByMe from "@/components/sections/CreateByMe";
+import { defaultInvitation } from "@/data/invitations";
 
 export default function Home() {
     return (
@@ -41,7 +42,7 @@ export default function Home() {
             <RSVPSection />
 
             {/* Wishes & Prayers */}
-            <WishSection />
+            <WishSection coupleSignature={defaultInvitation.closing.coupleSignature} wishesSince={defaultInvitation.wishesSince} wishesUntil={defaultInvitation.wishesUntil} />
 
             {/* Closing Blessing & Signature */}
             <ClosingSection />

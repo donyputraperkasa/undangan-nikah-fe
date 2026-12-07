@@ -72,6 +72,7 @@ const nugrohoAgataContent: InvitationContent = {
         signatureLabel: "Kami yang berbahagia",
         coupleSignature: "Nugroho & Agata",
     },
+    wishesUntil: "2026-12-06T23:59:59+07:00",
 };
 
 // TEMPLATE ACARA BARU: Cukup ubah nilai "slug" dan isian di bawah ini (atau copy blok ini ke dalam invitationList)
@@ -146,7 +147,7 @@ export const templateKosonganContent: InvitationContent = {
     wishesSince: "2027-01-02T00:00:00+07:00",
 };
 
-const invitationList: InvitationContent[] = [nugrohoAgataContent, templateKosonganContent];
+export const invitationList: InvitationContent[] = [nugrohoAgataContent, templateKosonganContent];
 
 export const invitationsBySlug: Record<string, InvitationContent> = Object.fromEntries(invitationList.map((item) => [item.slug.toLowerCase(), item]));
 export const defaultInvitation = nugrohoAgataContent;

@@ -33,7 +33,7 @@ export default async function InvitationPage({
             <EventSection content={content} />
             <MapSection content={content} />
             <RSVPSection guestName={guestName} />
-            <WishSection guestName={guestName} coupleSignature={content.closing.coupleSignature} wishesSince={content.wishesSince} />
+            <WishSection guestName={guestName} coupleSignature={content.closing.coupleSignature} wishesSince={content.wishesSince} wishesUntil={content.wishesUntil} />
             <ClosingSection content={content} />
             <CreateByMe />
         </main>

@@ -17,6 +17,7 @@ export type WishSectionProps = {
     guestName?: string;
     coupleSignature?: string;
     wishesSince?: string;
+    wishesUntil?: string;
 };
 
 export type WishCardListProps = {

@@ -27,3 +27,8 @@ export type RSVPTableProps = {
     searchQuery: string;
     formatDate: (dateStr?: string) => string;
 };
+
+export type DashboardEventFilterProps = {
+    selectedSlug: string;
+    onSelect: (slug: string) => void;
+};
