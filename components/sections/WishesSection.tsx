@@ -1,13 +1,15 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { createWish, getWishes } from "../../services/wishes.service";
+import { extractFilteredWishes } from "@/lib/utils";
 import type { WishSectionProps, WishType } from "@/types/wishes.type";
 import WishCardList from "./WishCardList";
 
 export default function WishSection({
     guestName = "",
     coupleSignature = "Nugroho & Agata",
+    wishesSince,
 }: WishSectionProps) {
     const initialName = guestName === "Tamu Undangan" ? "" : guestName;
     const [name, setName] = useState(initialName);
@@ -15,14 +17,14 @@ export default function WishSection({
     const [wishes, setWishes] = useState<WishType[]>([]);
     const [loading, setLoading] = useState(false);
 
-    async function fetchWishes() {
+    const fetchWishes = useCallback(async () => {
         try {
             const data = await getWishes();
-            setWishes(Array.isArray(data) ? data : Array.isArray(data?.data) ? data.data : []);
+            setWishes(extractFilteredWishes(data, wishesSince));
         } catch (error) {
             console.error("Failed to fetch wishes", error);
         }
-    }
+    }, [wishesSince]);
 
     async function handleSubmit() {
         if (!name || !message) return;
@@ -43,11 +45,11 @@ export default function WishSection({
         let active = true;
         void getWishes()
             .then((data) => {
-                if (active) setWishes(Array.isArray(data) ? data : Array.isArray(data?.data) ? data.data : []);
+                if (active) setWishes(extractFilteredWishes(data, wishesSince));
             })
             .catch((error) => console.error("Failed to fetch wishes", error));
         return () => { active = false; };
-    }, []);
+    }, [wishesSince]);
 
     return (
         <section id="wishes-section" className="w-full max-w-4xl px-6 py-20 md:py-28 flex flex-col items-center text-center bg-[#FAF7F2] border-t border-[#EFE8DD]">

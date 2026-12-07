@@ -46,9 +46,10 @@ Di dalam `data/invitations.ts`, ubah nilai teks pada bagian yang diinginkan:
   - `events`: Daftar kartu acara (bisa diisi **1 acara** saja atau **2 acara** seperti Pemberkatan/Akad & Resepsi). Setiap item berisi `badge`, `dateLabel`, `timeLines`, `venueName`, `venueCity`, dan `mapsUrl`. Daftar lokasi ini juga otomatis ditampilkan pada bagian **Petunjuk Lokasi**.
 - **`mapSection`**:
   - `qrImage`: Path gambar QR lokasi di folder `public/images/` (default `"/images/scan-alamat.png"`).
-  - `embedMapUrl`: URL `src` dari *Embed a map* Google Maps.
+  - `embedMapUrl`: URL *Embed a map* Google Maps (`/maps/embed?...`). Jika Anda menempelkan URL Google Maps biasa (`/maps/place/...`), aplikasi akan otomatis mengonversinya agar bisa tampil di peta.
 - **`closing`**:
   - `subtitle`, `title`, `message`, `signatureLabel`, dan `coupleSignature` (nama tanda tangan di bagian paling bawah serta placeholder form ucapan).
+- **`wishesSince`** *(opsional)*: Tanggal batas mulai tampilnya ucapan (format ISO, misalnya `"2026-12-07T00:00:00+07:00"`), agar ucapan lama dari acara sebelumnya tidak ikut tampil di slug baru.
 
 ---
 

@@ -58,6 +58,7 @@ export type InvitationContent = {
         signatureLabel: string;
         coupleSignature: string;
     };
+    wishesSince?: string;
 };
 
 export interface InvitationPageProps {

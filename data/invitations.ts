@@ -76,33 +76,74 @@ const nugrohoAgataContent: InvitationContent = {
 
 // TEMPLATE ACARA BARU: Cukup ubah nilai "slug" dan isian di bawah ini (atau copy blok ini ke dalam invitationList)
 export const templateKosonganContent: InvitationContent = {
-    slug: "slug-acara-baru", // <-- Nama ini otomatis menjadi link: localhost:3000/slug-acara-baru
+    slug: "undangan-ngunduh-mantu", // <-- Nama ini otomatis menjadi link: localhost:3000/slug-acara-baru
     coverTitle: "Syukuran Ngunduh Mantu", // <-- Ganti judul sampul di sini
-    primaryName: "Nama 1", // <-- Ganti nama 1 di sini
-    secondaryName: "Nama 2", // <-- Ganti nama 2 di sini
+    primaryName: "Nugroho", // <-- Ganti nama 1 di sini
+    secondaryName: "Agata", // <-- Ganti nama 2 di sini
     inviteGreeting: "Turut Mengundang Bapak/Ibu/Saudara/i",
     openButtonLabel: "Buka Undangan",
-    shortDate: "12.12.2026",
-    fullDateLabel: "Sabtu, 12 Desember 2026",
-    targetDateIso: "2026-12-12T10:00:00+07:00",
+    shortDate: "02.01.2027",
+    fullDateLabel: "Sabtu, 2 Januari 2027",
+    targetDateIso: "2027-01-02T10:00:00+07:00",
     calendarUrl: "https://calendar.google.com/",
-    quote: { mainQuote: "Isi kutipan utama di sini.", subQuote: "Isi kalimat pengantar di sini.", verseText: "Isi ayat atau doa di sini.", verseSource: "Sumber Ayat / Doa" },
+
+    quote: {
+        mainQuote: "Cinta sejati adalah perjalanan panjang, di mana dua hati saling melengkapi dan bersama menggapai kebahagiaan.",
+        subQuote: "Dengan kerendahan hati, kami mengundang kehadiran Anda untuk merayakan awal dari perjalanan cinta kami.",
+        verseText: "Demikianlah mereka bukan lagi dua, melainkan satu. Karena itu, apa yang telah dipersatukan Allah, tidak boleh diceraikan manusia.",
+        verseSource: "Matius 19 : 6",
+    },
+
     couple: {
         subtitle: "Mempelai",
         title: "Kami mengundang Bapak/Ibu/Saudara/i untuk menghadiri acara kami :",
-        firstPerson: { roleLabel: "Mempelai Wanita", nickName: "Nama 2", fullName: "Nama Lengkap Wanita", parentsText: "Putri dari Bapak ... & Ibu ...", address: "Kota / Alamat" },
-        secondPerson: { roleLabel: "Mempelai Pria", nickName: "Nama 1", fullName: "Nama Lengkap Pria", parentsText: "Putra dari Bapak ... & Ibu ...", address: "Kota / Alamat" },
+        firstPerson: { 
+            roleLabel: "Mempelai Pria", 
+            nickName: "Nugroho",     
+            fullName: "Ignatius Dwi Cahyo Nugroho, A.Md.", 
+            parentsText: "Putra dari Bapak Pius Sutrisno (Alm) & Ibu Heronima Sri Lestari Rahayu", 
+            address: "Bantul" 
+        },
+        secondPerson: { 
+            roleLabel: "Mempelai Wanita", 
+            nickName: "Agata", 
+            fullName: "Agata Niken Mardiana, S.Pd.", 
+            parentsText: "Putri dari Bapak Yohanes Sunardi & Ibu Yustina Sri Prihatini", 
+            address: "Kediri" 
+        },
     },
     eventSection: {
         subtitle: "Rangkaian Acara",
         title: "Hari Bahagia Kami",
         description: "Dengan penuh rasa syukur, kami mengundang Bapak/Ibu/Saudara/i untuk hadir pada:",
         events: [
-            { badge: "Acara Utama", dateLabel: "Sabtu, 12 Desember 2026", timeLines: ["Pukul 10.00 WIB"], venueName: "Nama Gedung / Lokasi", venueCity: "Kota, Provinsi", mapsUrl: "https://maps.google.com/" },
+            { 
+                badge: "Acara Utama", 
+                dateLabel: "Sabtu, 02 Januari 2027", 
+                timeLines: ["Pukul 10.00 WIB"], 
+                venueName: "Gedung Madu Candhya", 
+                venueCity: "Jl. Madukismo, Padokan Lor, Tirtonirmolo, Kec. Kasihan, Kabupaten Bantul, Daerah Istimewa Yogyakarta 55184", 
+                mapsUrl: "https://www.google.com/maps/place/Gedung+Madu+Candhya/@-7.8288066,110.3441778,17z/data=!3m1!4b1!4m6!3m5!1s0x2e7a57cfeb7f3971:0xc6ca39bfbca7d3f1!8m2!3d-7.8288066!4d110.3441778!16s%2Fg%2F11bw21dkxp?entry=ttu&g_ep=EgoyMDI2MTIwMi4wIKXMDSoASAFQAw%3D%3D" 
+            },
         ],
     },
-    mapSection: { subtitle: "Lokasi Acara", title: "Petunjuk Lokasi", description: "Merupakan suatu kehormatan bagi kami apabila Anda berkenan hadir.", qrImage: "/images/scan-alamat.png", embedMapUrl: "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3952.993437568165!2d112.00603107476839!3d-7.800900492219199!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e78572f0857e017%3A0x4e73198610713337!2sKantor%20Kelurahan%20Semampir!5e0!3m2!1sid!2sid!4v1716000000000!5m2!1sid!2sid" },
-    closing: { subtitle: "Terima Kasih", title: "Sampai Jumpa di Hari Bahagia Kami", message: "Terima kasih atas kehadiran dan doa restu Anda.", signatureLabel: "Kami yang berbahagia", coupleSignature: "Nama 1 & Nama 2" },
+
+    mapSection: { 
+        subtitle: "Lokasi Acara", 
+        title: "Petunjuk Lokasi", 
+        description: "Merupakan suatu kehormatan bagi kami apabila Anda berkenan hadir.", 
+        qrImage: "/images/madukismo.png", 
+        embedMapUrl: "https://www.google.com/maps/embed?origin=mfe&pb=!1m3!2m1!1sGedung+Madu+Candhya!6i17" 
+    },
+
+    closing: { 
+        subtitle: "Terima Kasih", 
+        title: "Sampai Jumpa di Hari Bahagia Kami", 
+        message: "Terima kasih atas kehadiran dan doa restu Anda.", 
+        signatureLabel: "Kami yang berbahagia", 
+        coupleSignature: "Nugroho & Agata" 
+    },
+    wishesSince: "2027-01-02T00:00:00+07:00",
 };
 
 const invitationList: InvitationContent[] = [nugrohoAgataContent, templateKosonganContent];

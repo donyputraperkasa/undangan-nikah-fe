@@ -3,10 +3,12 @@ import { MapPin } from "lucide-react";
 import GununganOrnament from "../ornaments/GununganOrnament";
 import VintageCorner from "../ornaments/VintageCorner";
 import { defaultInvitation } from "@/data/invitations";
+import { toGoogleMapsEmbedUrl } from "@/lib/utils";
 import type { SectionContentProps } from "@/types/invitation.type";
 
 export default function MapSection({ content = defaultInvitation }: SectionContentProps) {
     const { mapSection, eventSection } = content;
+    const embedUrl = toGoogleMapsEmbedUrl(mapSection.embedMapUrl);
 
     return (
         <section id="map-section" className="w-full bg-[#FAF7F2] px-6 py-20 md:py-28 border-t border-[#EFE8DD]">
@@ -86,17 +88,19 @@ export default function MapSection({ content = defaultInvitation }: SectionConte
                     </div>
                 </div>
 
-                <div className="w-full overflow-hidden rounded-[2rem] shadow-xl shadow-[#A67C52]/10 border border-[#E6DCCE]">
-                    <iframe
-                        src={mapSection.embedMapUrl}
-                        width="100%"
-                        height="400"
-                        loading="lazy"
-                        referrerPolicy="no-referrer-when-downgrade"
-                        className="border-0 w-full"
-                        title="Peta Lokasi Acara"
-                    />
-                </div>
+                {embedUrl && (
+                    <div className="w-full overflow-hidden rounded-[2rem] shadow-xl shadow-[#A67C52]/10 border border-[#E6DCCE]">
+                        <iframe
+                            src={embedUrl}
+                            width="100%"
+                            height="400"
+                            loading="lazy"
+                            referrerPolicy="no-referrer-when-downgrade"
+                            className="border-0 w-full"
+                            title="Peta Lokasi Acara"
+                        />
+                    </div>
+                )}
             </div>
         </section>
     );
