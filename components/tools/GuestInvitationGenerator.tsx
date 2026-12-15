@@ -68,14 +68,14 @@ export default function GuestInvitationGenerator() {
                             placeholder="nugroho-agata"
                             className="h-14 w-full rounded-2xl border border-[#E6DCCE] bg-[#FAF4EB] px-5 text-[#2E335B] outline-none transition focus:border-[#5B4B8A] focus:ring-4 focus:ring-[#5B4B8A]/10"
                         />
-                        <div className="mt-2 flex flex-wrap items-center gap-1.5">
-                            <span className="text-xs text-[#726558] mr-1">Terdaftar:</span>
+                        <div className="mt-3 flex flex-wrap items-center gap-2">
+                            <span className="text-xs font-medium text-[#726558] mr-1">Terdaftar:</span>
                             {registeredSlugs.map((item) => (
                                 <button
                                     key={item}
                                     type="button"
                                     onClick={() => setSlug(item)}
-                                    className={`rounded-lg px-2.5 py-1 text-xs font-semibold transition ${slug === item ? "bg-[#5B4B8A] text-white" : "bg-[#FAF4EB] text-[#5B4B8A] border border-[#E6DCCE] hover:bg-[#EFE8DD]"}`}
+                                    className={`rounded-2xl px-5 py-3 text-sm font-semibold transition-all ${slug === item ? "bg-[#5B4B8A] text-white shadow-md shadow-[#5B4B8A]/20" : "bg-[#FAF4EB] text-[#5B4B8A] border border-[#E6DCCE] hover:bg-[#EFE8DD]"}`}
                                 >
                                     /{item}
                                 </button>
