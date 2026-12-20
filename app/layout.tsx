@@ -21,8 +21,10 @@ const greatVibes = Great_Vibes({
 });
 
 export const metadata: Metadata = {
-  title: "Pernikahan Nugroho & Agata | 27.11.2026",
-  description: "Undangan Pernikahan Nugroho & Agata - Gereja St. Paulus Nganjuk & Balai Desa Semampir.",
+  // title: "Pernikahan Nugroho & Agata | 27.11.2026",
+  title: "Ngunduh Mantu | Nugroho Agata - 02 Januari 2027",
+  // description: "Undangan Pernikahan Nugroho & Agata - Gereja St. Paulus Nganjuk & Balai Desa Semampir.",
+  description: "Undangan Ngunduh Mantu Nugroho & Agata - Sabtu 02 Januari 2027",
 };
 
 export default function RootLayout({
