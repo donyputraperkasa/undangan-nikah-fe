@@ -33,7 +33,7 @@ export default function GuestInvitationGenerator() {
 
     const message = useMemo(() => {
         if (!invitationUrl) return "";
-        return `Kepada Yth. ${guestName.trim()}\n\nTanpa mengurangi rasa hormat, kami mengundang Bapak/Ibu/Saudara/i untuk hadir di acara pernikahan kami.\n\nSilakan buka undangan melalui tautan berikut:\n${invitationUrl}\n\nMerupakan suatu kebahagiaan bagi kami apabila Anda berkenan hadir dan memberikan doa restu. Terima kasih.`;
+        return `Kepada Yth.\n${guestName.trim()}\n\nDengan hormat,\n\nBapak/Ibu/Saudara/i yang kami hormati,\n\nDengan penuh sukacita, kami bermaksud mengundang Bapak/Ibu/Saudara/i untuk berkenan hadir dalam acara NGUNDUH MANTU putra/putri kami.\n\nBerikut kami sampaikan undangan digitalnya.\n${invitationUrl}\n\nMerupakan suatu kebahagiaan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir dan memberikan doa restu.\n\nMohon maaf apabila undangan ini kami sampaikan melalui WhatsApp.\n\nAtas perhatian dan kehadirannya, kami ucapkan terima kasih.\n\nSalam hormat,\nKeluarga kami ibu HERONIMA SRI LESTARI RAHAYU ( bu. IIN )🙏`;
     }, [guestName, invitationUrl]);
 
     const whatsappNumber = normalizeWhatsAppNumber(phone);

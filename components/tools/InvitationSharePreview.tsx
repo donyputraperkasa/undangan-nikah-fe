@@ -47,7 +47,7 @@ export default function InvitationSharePreview({
                 </div>
 
                 <div className="mt-4 rounded-2xl border border-white/10 bg-white/[0.07] p-4">
-                    <p className="line-clamp-5 whitespace-pre-line text-sm leading-6 text-white/70">
+                    <p className="max-h-56 overflow-y-auto whitespace-pre-line text-sm leading-6 text-white/70">
                         {message || "Pesan WhatsApp akan dibuat otomatis di sini."}
                     </p>
                     <button
