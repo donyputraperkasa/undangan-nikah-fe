@@ -24,29 +24,32 @@ export default function InvitationSharePreview({
                     <p className="min-h-12 break-all text-sm leading-6 text-white/90">
                         {invitationUrl || "Isi slug dan nama tamu untuk membuat tautan."}
                     </p>
-                    <div className="mt-4 grid gap-3 sm:grid-cols-2">
+                    <div className="mt-4 flex items-center gap-3">
                         <button
                             type="button"
                             disabled={!invitationUrl}
                             onClick={() => onCopy(invitationUrl, "link")}
-                            className="flex h-11 items-center justify-center gap-2 rounded-xl border border-white/15 text-sm font-semibold transition hover:bg-white/10 disabled:cursor-not-allowed disabled:opacity-40"
+                            className="flex h-9 items-center gap-1.5 rounded-xl border border-white/15 px-3 text-xs font-semibold transition hover:bg-white/10 disabled:cursor-not-allowed disabled:opacity-40"
                         >
-                            {copied === "link" ? <Check size={16} /> : <Copy size={16} />}
-                            {copied === "link" ? "Tersalin" : "Salin link"}
+                            {copied === "link" ? <Check size={13} /> : <Copy size={13} />}
+                            {copied === "link" ? "Tersalin" : "Salin link saja"}
                         </button>
                         <a
                             href={invitationUrl || undefined}
                             target="_blank"
                             rel="noreferrer"
                             aria-disabled={!invitationUrl}
-                            className={`flex h-11 items-center justify-center gap-2 rounded-xl border border-white/15 text-sm font-semibold transition hover:bg-white/10 ${!invitationUrl ? "pointer-events-none opacity-40" : ""}`}
+                            className={`flex h-9 items-center gap-1.5 rounded-xl border border-white/15 px-3 text-xs font-semibold transition hover:bg-white/10 ${!invitationUrl ? "pointer-events-none opacity-40" : ""}`}
                         >
-                            <ExternalLink size={16} /> Preview
+                            <ExternalLink size={13} /> Preview
                         </a>
                     </div>
                 </div>
 
                 <div className="mt-4 rounded-2xl border border-white/10 bg-white/[0.07] p-4">
+                    <div className="mb-3 flex items-center gap-2 text-xs uppercase tracking-[0.2em] text-white/55">
+                        <MessageCircle size={14} /> Pesan WhatsApp
+                    </div>
                     <p className="max-h-56 overflow-y-auto whitespace-pre-line text-sm leading-6 text-white/70">
                         {message || "Pesan WhatsApp akan dibuat otomatis di sini."}
                     </p>
@@ -54,10 +57,10 @@ export default function InvitationSharePreview({
                         type="button"
                         disabled={!message}
                         onClick={() => onCopy(message, "message")}
-                        className="mt-4 flex items-center gap-2 text-sm font-semibold text-[#D8BE82] transition hover:text-white disabled:opacity-40"
+                        className="mt-4 flex h-11 w-full items-center justify-center gap-2 rounded-xl border border-[#D8BE82]/40 bg-[#D8BE82]/10 text-sm font-semibold text-[#D8BE82] transition hover:bg-[#D8BE82]/20 disabled:opacity-40 disabled:cursor-not-allowed"
                     >
                         {copied === "message" ? <Check size={16} /> : <Copy size={16} />}
-                        {copied === "message" ? "Pesan tersalin" : "Salin pesan"}
+                        {copied === "message" ? "Pesan tersalin!" : "Salin pesan lengkap"}
                     </button>
                 </div>
 
