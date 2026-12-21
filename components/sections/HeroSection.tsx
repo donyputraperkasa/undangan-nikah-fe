@@ -57,7 +57,7 @@ export default function HeroSection({
 
                 <div className="w-full rounded-[1.75rem] border-2 border-[#5B4B8A] bg-[#FAF4EC] px-6 py-5 shadow-lg shadow-[#5B4B8A]/10">
                     <p className="text-[10px] font-bold uppercase tracking-[0.25em] text-[#9E7B4F]">
-                        Kepada Yth.
+                        Kepada Yth. <br />Bapak/Ibu/Saudara/i
                     </p>
                     <p className="mt-1.5 font-serif text-xl sm:text-2xl font-semibold text-[#2E335B] capitalize">
                         {guestName}
