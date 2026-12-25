@@ -121,7 +121,7 @@ export const nugrohoAgataContent: InvitationContent = {
             { 
                 badge: "Acara Utama", 
                 dateLabel: "Sabtu, 02 Januari 2027", 
-                timeLines: ["Pukul 10.00 WIB"], 
+                timeLines: ["Pukul 10.00 -11.00 WIB"], 
                 venueName: "Gedung Madu Candhya", 
                 venueCity: "Jl. Madukismo, Padokan Lor, Tirtonirmolo, Kec. Kasihan, Kabupaten Bantul, Daerah Istimewa Yogyakarta 55184", 
                 mapsUrl: "https://www.google.com/maps/place/Gedung+Madu+Candhya/@-7.8288066,110.3441778,17z/data=!3m1!4b1!4m6!3m5!1s0x2e7a57cfeb7f3971:0xc6ca39bfbca7d3f1!8m2!3d-7.8288066!4d110.3441778!16s%2Fg%2F11bw21dkxp?entry=ttu&g_ep=EgoyMDI2MTIwMi4wIKXMDSoASAFQAw%3D%3D" 
